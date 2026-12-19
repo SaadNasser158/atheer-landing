@@ -1,308 +1,88 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" dir="ltr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Atheer Privacy Policy — we collect nothing." />
-  <meta name="theme-color" content="#11131a" />
-  <link rel="icon" type="image/png" href="../images/icon.png" />
-  <link rel="icon" type="image/png" href="../images/icon.png" media="(prefers-color-scheme: light)" />
-  <link rel="icon" type="image/png" href="../images/icon.png" media="(prefers-color-scheme: dark)" />
-  <link rel="apple-touch-icon" href="../images/icon.png" />
-  <title>Privacy Policy — Atheer</title>
-  <style>
-    :root {
-      --bg: #ececef;
-      --bg-soft: #f7f7f8;
-      --surface: rgba(255,255,255,0.7);
-      --surface-strong: rgba(255,255,255,0.92);
-      --ink: #11131a;
-      --muted: #667085;
-      --muted-strong: #445064;
-      --line: rgba(17,19,26,0.09);
-      --line-strong: rgba(17,19,26,0.16);
-      --warm: #7b6053;
-      --warm-soft: #b68d77;
-      --shadow-soft: 0 24px 60px rgba(17,19,26,0.08);
-      --radius-xl: 36px;
-      --radius-lg: 28px;
-      --radius-md: 20px;
-      --content: 720px;
-      --page-pad: clamp(20px,4vw,56px);
-      --header-h: 80px;
-      --ui-font: "SF Pro Rounded","SF Pro Display","SF Pro Text",ui-rounded,-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      min-width: 320px;
-      background:
-        radial-gradient(circle at top left, rgba(182,141,119,0.16), transparent 24rem),
-        linear-gradient(180deg, #f7f7f8 0%, #ececef 28%, #f3f3f4 100%);
-      color: var(--ink);
-      font-family: var(--ui-font);
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-      overflow-x: hidden;
-    }
-
-    img { display: block; max-width: 100%; }
-    a { color: inherit; text-decoration: none; }
-
-    /* ── HEADER ── */
-    .site-header {
-      position: fixed;
-      inset: 0 0 auto;
-      z-index: 40;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: var(--header-h);
-      pointer-events: none;
-    }
-    .site-header::before {
-      content: "";
-      position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(236,236,239,0.92), rgba(236,236,239,0.68) 58%, rgba(236,236,239,0));
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      mask-image: linear-gradient(180deg, black 55%, transparent);
-      -webkit-mask-image: linear-gradient(180deg, black 55%, transparent);
-    }
-    .site-header-inner {
-      width: min(var(--content), calc(100% - (var(--page-pad) * 2)));
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      pointer-events: auto;
-      position: relative;
-      z-index: 1;
-    }
-    .brand-lockup {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 1rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-    }
-    .brand-mark {
-      width: 44px; height: 44px;
-      border-radius: 14px;
-      border: 1px solid rgba(17,19,26,0.08);
-      background: rgba(255,255,255,0.92);
-      box-shadow: 0 12px 30px rgba(17,19,26,0.12);
-      flex-shrink: 0;
-      overflow: hidden;
-    }
-    .brand-mark img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      transform: scale(1.16);
-      transform-origin: center;
-    }
-    .back-link {
-      font-size: 0.88rem;
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      opacity: 0.8;
-      transition: opacity 160ms ease;
-    }
-    .back-link:hover { opacity: 1; }
-
-    /* ── CONTENT ── */
-    .page-shell {
-      padding-top: calc(var(--header-h) + 56px);
-      padding-bottom: 80px;
-      padding-left: var(--page-pad);
-      padding-right: var(--page-pad);
-    }
-    .inner {
-      width: min(var(--content), 100%);
-      margin: 0 auto;
-    }
-
-    .page-eyebrow {
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--warm-soft);
-      margin-bottom: 12px;
-    }
-
-    .page-title {
-      font-size: clamp(2rem, 5vw, 3.2rem);
-      font-weight: 700;
-      letter-spacing: -0.04em;
-      line-height: 1.05;
-      margin-bottom: 12px;
-    }
-
-    .page-meta {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 52px;
-    }
-
-    /* highlight card */
-    .highlight-card {
-      background: var(--ink);
-      border-radius: var(--radius-lg);
-      padding: 32px 36px;
-      margin-bottom: 40px;
-      box-shadow: 0 36px 90px rgba(17,19,26,0.18);
-    }
-    .highlight-card p {
-      font-size: 1.15rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      color: #fff;
-      line-height: 1.55;
-      margin: 0;
-    }
-    .highlight-card span { color: rgba(255,255,255,0.45); font-weight: 400; }
-
-    /* prose */
-    .prose {
-      background: var(--surface-strong);
-      border: 1px solid var(--line-strong);
-      border-radius: var(--radius-md);
-      padding: 36px 36px;
-      box-shadow: var(--shadow-soft);
-    }
-
-    .prose h2 {
-      font-size: 1rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin: 0 0 10px;
-      padding-top: 28px;
-      border-top: 1px solid var(--line);
-    }
-    .prose h2:first-child { padding-top: 0; border-top: none; }
-
-    .prose p, .prose ul {
-      font-size: 0.9rem;
-      color: var(--muted);
-      line-height: 1.75;
-      margin: 0 0 16px;
-    }
-    .prose ul { padding-left: 1.2em; }
-    .prose li { margin-bottom: 6px; }
-    .prose a {
-      color: var(--ink);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      text-decoration-color: var(--line-strong);
-    }
-    .prose a:hover { text-decoration-color: var(--ink); }
-    .prose p:last-child, .prose ul:last-child { margin-bottom: 0; }
-
-    /* ── FOOTER ── */
-    .footer {
-      width: min(var(--content), calc(100% - (var(--page-pad) * 2)));
-      margin: 56px auto 0;
-      padding: 0 0 38px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      flex-wrap: wrap;
-      color: rgba(17,19,26,0.48);
-      font-size: 0.9rem;
-    }
-    .footer-links {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      flex-wrap: wrap;
-    }
-    .footer-links a { transition: color 160ms ease; }
-    .footer-links a:hover { color: var(--ink); }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Privacy Policy | Atheer Podcasts</title>
+  <meta name="description" content="How Atheer Podcasts handles your library, iCloud sync, audio, AI transcripts, purchases and analytics, and the choices available to you.">
+  <meta name="theme-color" content="#070809">
+  <meta name="apple-itunes-app" content="app-id=6760922966">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="canonical" href="https://atheerapp.org/privacy/">
+  <link rel="alternate" hreflang="en" href="https://atheerapp.org/privacy/">
+  <link rel="alternate" hreflang="ar" href="https://atheerapp.org/ar/privacy/">
+  <link rel="alternate" hreflang="x-default" href="https://atheerapp.org/privacy/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Privacy Policy | Atheer Podcasts">
+  <meta property="og:description" content="How Atheer Podcasts handles your library, iCloud sync, audio, AI transcripts, purchases and analytics, and the choices available to you.">
+  <meta property="og:site_name" content="Atheer Podcasts">
+  <meta property="og:url" content="https://atheerapp.org/privacy/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ar_SA">
+  <meta property="og:image" content="https://atheerapp.org/assets/social-en.jpg">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Atheer Podcasts on iPhone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://atheerapp.org/assets/social-en.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://atheerapp.org/#website","name":"Atheer Podcasts","url":"https://atheerapp.org/","inLanguage":["ar","en"]},{"@type":"WebPage","url":"https://atheerapp.org/privacy/","name":"Privacy Policy | Atheer Podcasts","headline":"Privacy Policy | Atheer Podcasts","description":"How Atheer Podcasts handles your library, iCloud sync, audio, AI transcripts, purchases and analytics, and the choices available to you.","inLanguage":"en","about":{"@id":"https://atheerapp.org/#app"},"isPartOf":{"@id":"https://atheerapp.org/#website"}},{"@type":"MobileApplication","@id":"https://atheerapp.org/#app","name":"Atheer Podcasts","alternateName":["أثير بودكاست","أثير","Atheer"],"author":{"@type":"Person","name":"Saad Nasser"},"url":"https://atheerapp.org/","image":"https://atheerapp.org/assets/icon-512.png","applicationCategory":"MultimediaApplication","softwareVersion":"2.4.0","operatingSystem":"iOS 26+, iPadOS 26+","inLanguage":["ar","en"],"downloadUrl":"https://apps.apple.com/app/id6760922966","installUrl":"https://apps.apple.com/app/id6760922966","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","url":"https://apps.apple.com/app/id6760922966"},"description":"Listen to Arabic and English podcasts, read synced transcripts, search for a phrase and tap to replay it. Free on iPhone and iPad with optional Atheer Pro.","featureList":["Read Along","Chapters","Ask Atheer","Discovery"],"screenshot":"https://atheerapp.org/assets/ipad-en-1.webp"}]}</script>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
 </head>
-<body>
-  <header class="site-header">
-    <div class="site-header-inner">
-      <a class="brand-lockup" href="/">
-        <span class="brand-mark" aria-hidden="true">
-          <img src="../images/icon.png" alt="" />
-        </span>
-        <span>Atheer</span>
-      </a>
-      <a class="back-link" href="/">← Back to home</a>
-    </div>
-  </header>
-
-  <div class="page-shell">
-    <div class="inner">
-      <p class="page-eyebrow">Legal</p>
-      <h1 class="page-title">Privacy Policy</h1>
-      <p class="page-meta">Effective date: January 1, 2025 &nbsp;·&nbsp; Last updated: March 2025</p>
-
-      <div class="highlight-card">
-        <p>Atheer does not collect, store, or share your personal data. <span>Your library, listening history, and preferences never leave your device.</span></p>
-      </div>
-
-      <div class="prose">
-        <h2>Overview</h2>
-        <p>Atheer ("we", "our", or "the app") is a podcast player for iPhone. This policy describes what data we handle and how. The short version: we handle as little as possible, and nothing identifying ever leaves your device.</p>
-
-        <h2>Data we do not collect</h2>
-        <ul>
-          <li>No account or registration is required</li>
-          <li>We do not collect your name, email, or any personally identifiable information</li>
-          <li>We do not track your listening habits or history</li>
-          <li>We do not use advertising SDKs or analytics frameworks</li>
-          <li>We do not share any data with third parties</li>
-        </ul>
-
-        <h2>Data stored on your device</h2>
-        <p>Atheer stores the following locally on your iPhone using SwiftData. This data never leaves your device:</p>
-        <ul>
-          <li>Your podcast subscriptions and library</li>
-          <li>Episode playback progress and history</li>
-          <li>App preferences and settings</li>
-          <li>Cached episode artwork and feed data</li>
-        </ul>
-
-        <h2>Network requests</h2>
-        <p>Atheer makes outbound requests only to fetch podcast RSS feeds and artwork directly from podcast publishers — the same requests any podcast app makes. These requests are made on your behalf and do not pass through our servers.</p>
-        <p>We use the <a href="https://podcastindex.org" target="_blank" rel="noreferrer">Podcast Index API</a> for search and discovery. Please refer to their privacy policy for details on their data handling.</p>
-
-        <h2>Children's privacy</h2>
-        <p>Atheer is not directed at children under 13. We do not knowingly collect information from children.</p>
-
-        <h2>Changes to this policy</h2>
-        <p>We may update this policy from time to time. Changes will be posted on this page with an updated effective date. Continued use of the app after changes constitutes acceptance.</p>
-
-        <h2>Contact</h2>
-        <p>Questions about this policy? Email us at <a href="mailto:Alotaibi.saad158@gmail.com">Alotaibi.saad158@gmail.com</a>.</p>
-      </div>
-    </div>
+<body class="privacy">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+ <div class="wrap top">
+  <a class="brand" href="/" aria-label="Atheer Podcasts home"><img src="/assets/icon-192.png" alt="" width="48" height="48">Atheer</a>
+  <nav id="nav" aria-label="Main navigation">
+    <a href="/#features">Features</a>
+    <a href="/guides/podcast-transcripts/">Read Along</a>
+    <a href="/#faq">FAQ</a>
+    <a href="/support/">Support</a>
+  </nav>
+  <div class="actions">
+   <a class="locale" href="/ar/privacy/" lang="ar" hreflang="ar"><svg class="ic ic-globe" width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.4"/><ellipse cx="12" cy="12" rx="4" ry="9.4"/><path d="M3 9h18M3 15h18"/></svg>العربية</a>
+   <a class="pill" href="https://apps.apple.com/app/id6760922966"><svg class="ic ic-apple" width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M16.7.6c.3 2.6-1.9 5.2-4.5 5.1-.3-2.4 2-4.9 4.5-5.1ZM20.9 8.3a5.1 5.1 0 0 0-2.4 4.3c0 2 1.3 3.8 3.1 4.5-.5 1.7-1.3 3-2.3 4.3-1.6 2-2.4 2.4-4.6 1.6-1.7-.7-2.8-.7-4.6.1-2.1.8-3 .1-4.5-1.8-2.5-3.4-4.2-9-1.7-12.5 1.7-2.5 4.3-3 6.6-2.1 1.8.6 1.9.7 3.8-.1 2.4-1 5.2-.5 6.6 1.7Z"/></svg>Download</a>
+   <button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg class="ic ic-menu" width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg><svg class="ic ic-close" width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
   </div>
-
-  <footer class="footer">
-    <div class="brand-lockup">
-      <span class="brand-mark" aria-hidden="true">
-        <img src="../images/icon.png" alt="" />
-      </span>
-      <span>Atheer</span>
-    </div>
-    <div class="footer-links">
-      <a href="/">Home</a>
-      <a href="/support">Support</a>
-      <a href="/privacy">Privacy Policy</a>
-      <a href="/terms">Terms of Use</a>
-    </div>
-    <div>Designed around listening, not noise.</div>
-  </footer>
+ </div>
+</header>
+<main id="main"><article class="reading legal"><h1>Privacy Policy</h1><p class="date">Effective January 1, 2025 · Updated December 19, 2026</p><section><h2>Listening without an account</h2><p>You can listen to podcasts on iPhone and iPad without creating an Atheer account or giving us your name or email address. This policy explains what stays on your device and what the app and this website send to service providers.</p></section>
+<section><h2>Your library and iCloud</h2><p>Atheer stores your podcast subscriptions, playback progress, listening history, queue, preferences, downloads and cached artwork on your device. If iCloud is available and enabled, library items such as followed shows, favorites, playlists, bookmarks, highlights and notes can sync through your private iCloud account.</p>
+          <p>You can manage downloads in Atheer and control iCloud access in your device settings. Searching transcripts stored on your device happens locally.</p></section>
+<section><h2>Finding and playing podcasts</h2><p>Atheer contacts Apple and Podcast Index for podcast search and discovery. These requests can include search terms, language and region. The app fetches feeds, artwork, audio and available transcripts from publishers and their hosting services. As with other online requests, these services can receive your IP address and the address of the requested resource.</p></section>
+<section><h2>Transcripts and audio</h2><p>Atheer can display transcripts supplied by publishers. For AI transcription, including a free preview or automatic transcription when enabled, Atheer sends episode details such as the title, feed and audio links, and episode identifier to our service hosted on Railway. The service can retrieve the audio or receive episode audio from the app. It can also process short audio samples and audio fingerprints to match the words to the version you hear.</p>
+          <p>We use Whisper on Runpod to transcribe audio. OpenAI may process some or all of the audio if the primary service cannot complete a request. Transcript requests do not include your personal notes or listening history.</p></section>
+<section><h2>Other AI features</h2><p>For summaries, chapters and ad detection, our service may send episode transcript text to OpenAI. When you use Ask Atheer, the app selects relevant passages from the open episode. Our service sends those passages, your question and relevant recent exchanges to OpenAI to generate an answer. Avoid including sensitive information in your questions.</p>
+          <p>Ask Atheer uses a random installation identifier and a subscription identifier to check access. Conversations are temporary unless you save an answer on your device. You can delete saved answers under Ask Atheer &amp; Privacy. See <a href="https://developers.openai.com/api/docs/guides/your-data">OpenAI’s API data controls</a> for information about its processing.</p></section>
+<section><h2>How long processing data stays on our service</h2><ul>
+            <li>We normally remove temporary audio after processing. Inactive uploads are eligible for cleanup after 24 hours.</li>
+            <li>We cache transcripts, audio fingerprints, summaries, chapters and ad markers by episode so they can be reused. They are eligible for cleanup after 60 days without use.</li>
+            <li>We keep the free preview text and hashed versions of the episode and RevenueCat user identifiers separately so you can reopen the same preview and we can enforce the limit. This record has no scheduled expiry.</li>
+            <li>Our service temporarily caches Ask Atheer answers in memory.</li>
+          </ul><p>These periods describe Atheer’s own processing service. Clearing a local download or cache does not remove server records.</p></section>
+<section><h2>Website and sharing links</h2><p>Netlify hosts this website and handles requests for pages and sharing links. When you open a podcast or episode, the app may prepare a short link before you tap Share. Netlify and Upstash process and store link details such as titles, feed, audio and artwork addresses, and a playback time if supplied. A playlist link can include the playlist name and details of up to five episodes.</p>
+          <p>Anyone with the link can access the information it contains. Short links have no scheduled expiry. Avoid sharing links to private feeds or other content you want to keep private.</p></section>
+<section><h2>Apple purchases and Atheer Pro</h2><p>Apple handles payments. Atheer does not receive your card details. We use <a href="https://www.revenuecat.com/docs/platform-resources/apple-platform-resources/apple-app-privacy">RevenueCat</a> to manage subscriptions and restore purchases. RevenueCat processes an app user identifier and purchase history and may infer your country from your IP address. Our service uses the identifier to verify Pro access and manage your free preview.</p></section>
+<section><h2>Analytics and your choices</h2><p>We use <a href="https://telemetrydeck.com/privacy/">TelemetryDeck</a> to understand how people use the app and where features fail. Events can include app sessions, playback, the podcast title, transcript requests and whether a preview succeeded. Atheer does not send your transcript search terms or Ask Atheer question text to TelemetryDeck.</p>
+          <p>Analytics is on by default. To turn it off, open Settings in Atheer and disable <strong>Share Anonymous Analytics</strong>. Atheer does not use advertising SDKs or track you across other companies’ apps and websites. Publishers may include ads in their episodes.</p></section>
+<section><h2>Children’s privacy</h2><p>Atheer is not directed at children under 13. We do not knowingly collect information from children.</p></section>
+<section><h2>Changes to this policy</h2><p>We may update this policy from time to time. Changes will be posted on this page with an updated date. Continued use of the app after changes constitutes acceptance.</p></section>
+<section><h2>Contact</h2><p>For questions about your information or a request to delete data, email <a dir="ltr" href="mailto:Alotaibi.saad158@gmail.com">Alotaibi.saad158@gmail.com</a>. If you write to us, we receive your email address and the information you choose to include.</p></section></article></main>
+<footer>
+ <div class="wrap foot">
+   <a class="brand" href="/" aria-label="Atheer Podcasts home"><img src="/assets/icon-192.png" alt="" width="48" height="48">Atheer</a>
+   <nav aria-label="Footer">
+   <a href="/support/">Support</a>
+   <a href="/privacy/" aria-current="page">Privacy</a>
+   <a href="/terms/">Terms</a>
+   <a href="https://x.com/saadbuild" dir="ltr" rel="noreferrer">@saadbuild</a></nav>
+   <p>© 2026 Saad Nasser</p>
+ </div>
+</footer>
 </body>
 </html>

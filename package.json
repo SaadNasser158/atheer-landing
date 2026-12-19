@@ -1,4 +1,8 @@
 {
   "name": "atheer-landing",
-  "private": true
+  "private": true,
+  "scripts": {
+    "build": "node site/build.mjs",
+    "test": "node --check assets/site.js && node --check assets/share.js && node site/check.mjs"
+  }
 }

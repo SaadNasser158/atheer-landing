@@ -13,3 +13,52 @@
   to     = "/.netlify/functions/links"
   status = 200
   force  = true
+
+# Keep the original slug and playback parameters in the browser and Smart App Banner.
+[[redirects]]
+  from = "/l/:slug"
+  to = "/l/index.html"
+  status = 200
+
+# Routes also handled by the installed app. Fall back to relevant public pages.
+[[redirects]]
+  from = "/read-along/*"
+  to = "/guides/podcast-transcripts/"
+  status = 302
+
+[[redirects]]
+  from = "/remember"
+  to = "/"
+  status = 302
+
+[[redirects]]
+  from = "/remember/*"
+  to = "/"
+  status = 302
+
+[[redirects]]
+  from = "/en"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/en/*"
+  to = "/:splat"
+  status = 301
+
+[[redirects]]
+  from = "/podcast-transcripts"
+  to = "/guides/podcast-transcripts/"
+  status = 301
+
+[[redirects]]
+  from = "/ar/podcast-transcripts"
+  to = "/ar/guides/podcast-transcripts/"
+  status = 301
+
+# The generator and checks aren't public site content.
+[[redirects]]
+  from = "/site/*"
+  to = "/404.html"
+  status = 404
+  force = true
