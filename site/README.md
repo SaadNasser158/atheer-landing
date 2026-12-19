@@ -17,3 +17,5 @@ The Arabic guide uses WikiPodcast Morocco episode 11 with Dr. Walaa Abdel Moneim
 - https://creativecommons.org/licenses/by-sa/4.0/
 
 Font licenses accompany the fonts under assets/.
+
+The 32-character hexadecimal .txt file at the site root is the public IndexNow ownership proof, not a service credential. IndexNow submissions should cover only changed public URLs in the sitemap. Keep share pages, personal playback links and API routes out of submissions.
