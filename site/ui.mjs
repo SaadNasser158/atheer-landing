@@ -1,4 +1,4 @@
-import { store, origin, titles, pages, features, faq } from './copy.mjs'
+import { store, origin, version, titles, pages, features, faq, listening, listeningFAQ } from './copy.mjs'
 import { legal } from './legal.mjs'
 
 const shapes = {
@@ -18,6 +18,9 @@ const shapes = {
  download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>',
  bookmark:'<path d="M5 4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v18l-7-5-7 5z"/>',
  speed:'<path d="M4 17a9 9 0 1 1 16 0H4Zm8-5 4-5"/><circle cx="12" cy="12" r="1"/>',
+ music:'<path d="m3 3 18 18M9 9v8.5M9 5l11-2v12M13 9l7-1.5M18 14a4 4 0 0 1 2 0"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/>',
+ resume:'<path d="M3 10a9 9 0 1 1 2.5 8.5M3 4v6h6M12 7v5l3.5 2.5"/>',
+ storage:'<ellipse cx="12" cy="5.5" rx="8.5" ry="3.5"/><path d="M3.5 5.5v13c0 4.7 17 4.7 17 0v-13M3.5 12c0 4.7 17 4.7 17 0"/>',
  search:'<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6"/>',
  rewind:'<path d="M12 1 8.7 4 12 7m-3.3-3H13a9 9 0 1 1-8.3 4.8"/><text x="12" y="16.2" font-size="8" text-anchor="middle" font-family="Arial" font-weight="bold" fill="currentColor" stroke="none">15</text>',
  forward:'<path d="m12 1 3.3 3L12 7m3.3-3H11a9 9 0 1 0 8.3 4.8"/><text x="12" y="16.2" font-size="8" text-anchor="middle" font-family="Arial" font-weight="bold" fill="currentColor" stroke="none">30</text>',
@@ -32,11 +35,16 @@ function metadata(lang,key,title,description) {
  const ar=lang==='ar', link=origin+pathTo(lang,key)
  const logo=origin+'/assets/icon-512.png'
  const home=origin+pathTo(lang)
- const app={'@type':'MobileApplication','@id':origin+'/#app',name:'Atheer Podcasts',alternateName:['أثير بودكاست','أثير','Atheer'],author:{'@type':'Person',name:'Saad Nasser'},url:home,image:logo,applicationCategory:'MultimediaApplication',softwareVersion:'2.4.0',operatingSystem:'iOS 26+, iPadOS 26+',inLanguage:['ar','en'],downloadUrl:store,installUrl:store,offers:{'@type':'Offer',price:'0',priceCurrency:'USD',url:store},description:titles[lang].home[1],featureList:features[lang].map(f=>f[0]),screenshot:origin+`/assets/ipad-${lang}-1.webp`}
+ const featureList = [
+   ar?'السرعة الذكية':'Smart Speed', ar?'السرعة والصوت':'Speed & Sound',
+   ...listening[lang].map(f=>f[1]), ar?'التخطي إلى بداية الجملة':'Skip to Sentence Starts',
+   ...features[lang].map(f=>f[0])
+ ]
+ const app={'@type':'MobileApplication','@id':origin+'/#app',name:'Atheer Podcasts',alternateName:['أثير بودكاست','أثير','Atheer'],author:{'@type':'Person',name:'Saad Nasser'},url:home,image:logo,applicationCategory:'MultimediaApplication',softwareVersion:version,operatingSystem:'iOS 26+, iPadOS 26+',inLanguage:['ar','en'],downloadUrl:store,installUrl:store,offers:{'@type':'Offer',price:'0',priceCurrency:'USD',url:store},description:titles[lang].home[1],featureList,screenshot:origin+`/assets/ipad-${lang}-1.webp`}
  const page={'@type':key==='guide'?'Article':'WebPage',url:link,name:title,headline:title,description,inLanguage:lang,about:{'@id':app['@id']},isPartOf:{'@id':origin+'/#website'}}
  if(key==='guide'){page.author=app.author;page.image=[app.screenshot]}
  const graph=[{'@type':'WebSite','@id':origin+'/#website',name:'Atheer Podcasts',url:origin+'/',inLanguage:['ar','en']},page,app]
- if(key==='support') {page['@type']='FAQPage';page.mainEntity=faq[lang].map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}
+ if(key==='support') {page['@type']='FAQPage';page.mainEntity=[...listeningFAQ[lang], ...faq[lang]].map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}
  return `<link rel="canonical" href="${link}">
   ${['en','ar','x-default'].map(l=>`<link rel="alternate" hreflang="${l}" href="${origin+pathTo(l,key)}">`).join('\n  ')}
   <meta property="og:type" content="${key==='guide'?'article':'website'}">

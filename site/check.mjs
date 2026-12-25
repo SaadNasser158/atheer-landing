@@ -1,7 +1,8 @@
 import {readFileSync, existsSync} from 'node:fs'
 import {strict as assert} from 'node:assert'
-import {origin, pages, store} from './copy.mjs'
-import {pathTo} from './ui.mjs'
+import {origin, pages, store, version, listening, listeningFAQ, faq} from './copy.mjs'
+import {pathTo, escape} from './ui.mjs'
+import {waveforms} from './waveforms.mjs'
 
 const read = name => readFileSync(name, 'utf8')
 const sitemap = read('sitemap.xml')
@@ -37,7 +38,32 @@ for (const path of [...marketing,...paths]) {
   assert.ok(sitemap.includes('<loc>'+url+'</loc>'),path)
   assert.ok(html.includes('rel="canonical" href="'+url+'"'),path)
   const graph=JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])['@graph']
-  assert.equal(graph.find(n=>n['@type']==='MobileApplication').downloadUrl,store)
+  const app=graph.find(n=>n['@type']==='MobileApplication')
+  const locale=ar?'ar':'en'
+  assert.equal(app.downloadUrl,store)
+  assert.equal(app.softwareVersion,version,path)
+  assert.ok(app.featureList.includes(ar?'السرعة الذكية':'Smart Speed'),path)
+  if(url===origin+pathTo(locale)){
+    assert.ok(html.includes('<bdi>'+version+'</bdi>'),path)
+    assert.ok(html.includes('href="'+pathTo(locale,'support')+'#listening"'),path)
+    for(const [,name] of listening[locale]){
+      assert.ok(html.includes('<h3>'+escape(name)+'</h3>'),name)
+      assert.ok(app.featureList.includes(name),name)
+    }
+    const {long,short}=waveforms[locale]
+    assert.ok(Math.abs(long.duration-short.duration-1.6)<.001,'check illustrative pause length')
+    for(const [variant,clip] of Object.entries(waveforms[locale])){
+      assert.ok(html.includes('src="/assets/pace-'+locale+'-'+variant+'.mp3"'),path)
+      assert.equal(clip.bars.length,Math.ceil(clip.duration*20))
+      assert.ok(clip.bars.every(value=>value>=0 && value<=100))
+    }
+  }
+  if(url===origin+pathTo(locale,'support')){
+    const answers=graph.find(n=>n['@type']==='FAQPage').mainEntity
+    const rows=[...listeningFAQ[locale],...faq[locale]]
+    assert.deepEqual(answers.map(q=>[q.name,q.acceptedAnswer.text]),rows,path)
+    for(const [q,a] of rows) assert.ok(html.includes('<summary>'+escape(q)) && html.includes('<p>'+escape(a)+'</p>'),q)
+  }
   for(const lang of ['en','ar','x-default']){
     const prefix=lang==='ar'?'ar/':''
     assert.ok(html.includes('hreflang="'+lang+'" href="'+origin+'/'+prefix+path.replace(/^ar\//,'')+'"'),path)
@@ -45,6 +71,9 @@ for (const path of [...marketing,...paths]) {
   for(const [_,url] of html.matchAll(/content="https:\/\/atheerapp.org(\/assets\/[^"]+)"/g))assets.add(url)
   assert.ok(!components.some(item=>item['/'].endsWith('*')&&('/'+path).startsWith(item['/'].slice(0,-1))),path)
 }
+assert.equal(faq.ar.length,faq.en.length)
+assert.equal(listeningFAQ.ar.length,listeningFAQ.en.length)
+assert.deepEqual(listening.ar.map(([icon])=>icon),listening.en.map(([icon])=>icon))
 for(const target of [...targets,...assets]){
   const [url,fragment]=target.split('#')
   const dest='.'+url+(url.endsWith('/')?'index.html':'')

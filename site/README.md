@@ -2,7 +2,7 @@
 
 Run `npm run build` to regenerate both languages after changing the files in this folder, then `npm test`. No external build dependencies are required. Commit the generated HTML and sitemap together with their source. The main branch publishes to Netlify. Existing Apple Universal Link paths are handled by the app. The marketing guide lives under /guides/ to avoid the older /podcast* match cached by iOS.
 
-- `copy.mjs` contains the two languages, transcript cues and App Store URL.
+- `copy.mjs` contains the release version, both languages, listening features, support answers, transcript cues and App Store URL.
 - `build.mjs` and `ui.mjs` render the site, navigation, guide, SEO metadata and sitemap. The four share routes use separate, non-indexed templates.
 - `legal.mjs` contains the privacy notice and terms. Check them against the current release and backend before changing processor or retention claims.
 - Test the media using an HTTP server that supports byte ranges. A server that ignores Range will not accurately demonstrate seeking.
@@ -15,6 +15,8 @@ The Arabic guide uses WikiPodcast Morocco episode 11 with Dr. Walaa Abdel Moneim
 
 - https://commons.wikimedia.org/wiki/File:Wikipodcast_Morocco_-_Episode_11.webm
 - https://creativecommons.org/licenses/by-sa/4.0/
+
+The Smart Speed comparison uses prepared clips at the same speaking rate. We added a 1.6-second pause to each longer example to illustrate the difference. These clips do not measure the app’s performance. The English pair uses the first line of the synthetic Night Fishing narration. The Arabic pair adapts the first sentence of the credited WikiPodcast Morocco excerpt above. Both Arabic edits are available under CC BY-SA 4.0. Each player loads audio on demand. `waveforms.mjs` documents the edits and holds the measured 50 ms waveform bars for the four MP3s.
 
 Font licenses accompany the fonts under assets/.
 

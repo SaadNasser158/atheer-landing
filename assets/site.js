@@ -7,7 +7,7 @@ document.documentElement.classList.add('js')
 // Switching the language preserves the reader's place on anchored pages.
 $('.locale').addEventListener('click', event => {
   const hash = location.hash
-  if (['#features', '#faq', '#sample'].includes(hash)) event.currentTarget.hash = hash
+  if (['#features', '#ipad', '#faq', '#listening', '#sample', '#credits'].includes(hash)) event.currentTarget.hash = hash
 })
 
 const toggle = $('.menu')
@@ -100,12 +100,58 @@ function setupPlayer(container) {
 }
 $$('[data-player]').forEach(setupPlayer)
 
+// The phone, film and comparison share the page. Play only the selected clip.
+const media = $$('audio,video')
+media.forEach(item => item.addEventListener('play', () => {
+  if (!item.paused) media.forEach(other => { if (other !== item) other.pause() })
+}))
+function setupComparison(button) {
+  const audio = $('audio', button.closest('.tempo'))
+  const playLabel = button.getAttribute('aria-label')
+  const update = () => {
+    const playing = !audio.paused
+    button.classList.toggle('playing',playing)
+    button.setAttribute('aria-label',playing ? button.dataset.pauseLabel : playLabel)
+  }
+  function showProgress() {
+    const fraction = audio.currentTime / audio.duration || 0
+    button.style.setProperty('--played',fraction * 100 + '%')
+    if (!audio.paused) frame = requestAnimationFrame(showProgress)
+  }
+  let frame
+  audio.onplay = () => {
+    update()
+    cancelAnimationFrame(frame)
+    showProgress()
+  }
+  audio.onpause = () => {
+    cancelAnimationFrame(frame)
+    update()
+  }
+  audio.onended = () => button.style.removeProperty('--played')
+  button.onclick = async () => {
+    if (!audio.paused) return audio.pause()
+    try {
+      await audio.play()
+    } catch (error) {
+      if (error.name === 'AbortError') return
+      // Fall back to native controls if the browser blocks custom playback.
+      button.hidden = true
+      audio.hidden = false
+      audio.focus()
+    }
+  }
+  audio.hidden = true
+  button.hidden = false
+}
+$$('[data-compare]').forEach(setupComparison)
+
 const film = $('dialog')
 if(film && film.showModal) {
   const video=$('video',film)
   $('[data-film]').onclick=event=>{
     event.preventDefault()
-    $('audio').pause()
+    media.forEach(item => item.pause())
     film.showModal()
     if(!video.getAttribute('src'))video.src=event.currentTarget.href
     video.play().catch(()=>{})
